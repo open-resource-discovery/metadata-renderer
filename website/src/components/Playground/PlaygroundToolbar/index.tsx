@@ -36,7 +36,7 @@ export default function PlaygroundToolbar({
                         type="button"
                         className={style.themeToggle}
                         onClick={onToggleTheme}
-                        aria-expanded={openPanel === 'theme'}
+                        aria-expanded={false}
                         aria-controls="playground-settings"
                     >
                         Theme Editor
@@ -47,7 +47,7 @@ export default function PlaygroundToolbar({
                         type="button"
                         className={style.themeToggle}
                         onClick={onToggleOptions}
-                        aria-expanded={openPanel === 'options'}
+                        aria-expanded={false}
                         aria-controls="playground-settings"
                     >
                         Options

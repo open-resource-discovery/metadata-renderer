@@ -2,11 +2,11 @@ import { useEffect, useId, useRef, useState, type JSX, type PointerEvent } from 
 import styles from './themeEditor.module.css';
 import pickerStyles from './colorPicker.module.css';
 
-type HSV = { hue: number; saturation: number; brightness: number };
+type Hsv = { hue: number; saturation: number; brightness: number };
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
-function hexToHsv(hex: string): HSV {
+function hexToHsv(hex: string): Hsv {
     const [red, green, blue] = [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16) / 255);
     const max = Math.max(red, green, blue);
     const min = Math.min(red, green, blue);
@@ -21,7 +21,7 @@ function hexToHsv(hex: string): HSV {
     return { hue, saturation: max === 0 ? 0 : (delta / max) * 100, brightness: max * 100 };
 }
 
-function hsvToHex({ hue, saturation, brightness }: HSV): string {
+function hsvToHex({ hue, saturation, brightness }: Hsv): string {
     const value = brightness / 100;
     const chroma = value * (saturation / 100);
     const segment = (hue % 360) / 60;
@@ -72,7 +72,7 @@ export default function ColorPicker({ label, value, fallback = '', inherited, on
         setDraft(value);
     }, [value]);
 
-    const updateColor = (next: HSV) => {
+    const updateColor = (next: Hsv) => {
         setHsv(next);
         const hex = hsvToHex(next);
         setDraft(hex);

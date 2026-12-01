@@ -33,7 +33,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    
 }
 
 .header .iconActions {
@@ -155,5 +154,4 @@
     .actions[data-expanded='false'] {
         display: none;
     }
-
 }
