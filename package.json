@@ -93,6 +93,7 @@
         "typecheck": "tsc -b --noEmit",
         "test": "vitest run",
         "test:watch": "vitest",
+        "test:playground": "npm --prefix website run test:playground --",
         "lint": "npm run eslint:ci",
         "eslint": "eslint . --fix",
         "eslint:ci": "eslint .",
