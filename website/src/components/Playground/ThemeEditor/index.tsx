@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type JSX, type RefObject } from 'reac
 import type { RendererTheme } from '@open-resource-discovery/metadata-renderer';
 import { ADAPTERS } from './adapters/registry';
 import type { ThemeAdapter } from './adapters/types';
+import ColorPicker from './ColorPicker';
 import styles from './themeEditor.module.css';
 
 interface VarDef {
@@ -632,27 +633,7 @@ function ColorControl({
     onChange: (name: string, value: string) => void;
 }): JSX.Element {
     return (
-        <div className={styles.control}>
-            <label className={styles.label}>{def.label}</label>
-            <div className={styles.colorRow}>
-                <input
-                    type="color"
-                    value={/^#[0-9a-fA-F]{6}$/.test(value) ? value : '#000000'}
-                    onChange={(e) => onChange(def.name, e.target.value)}
-                    className={styles.colorInput}
-                />
-                <input
-                    type="text"
-                    value={value}
-                    onChange={(e) => {
-                        const v = e.target.value;
-                        if (/^#[0-9a-fA-F]{6}$/.test(v)) onChange(def.name, v);
-                    }}
-                    className={styles.hexInput}
-                    spellCheck={false}
-                />
-            </div>
-        </div>
+        <ColorPicker label={def.label} value={value} onChange={(next) => onChange(def.name, next)} />
     );
 }
 
@@ -698,39 +679,15 @@ function ComponentColorControl({
     onClear: () => void;
 }): JSX.Element {
     const label = token.replace('--ord-', '').replace(/-/g, ' ');
-    const isSet = Boolean(value);
-    const displayValue = isSet ? value : fallback;
     return (
-        <div className={styles.componentRow}>
-            <div className={styles.control}>
-                <label className={`${styles.label}${isSet ? '' : ` ${styles.labelInherited}`}`}>{label}</label>
-                <div className={styles.colorRow}>
-                    <input
-                        type="color"
-                        value={/^#[0-9a-fA-F]{6}$/.test(displayValue) ? displayValue : '#000000'}
-                        onChange={(e) => onChange(e.target.value)}
-                        className={styles.colorInput}
-                    />
-                    <input
-                        type="text"
-                        value={value}
-                        placeholder={fallback || '#000000'}
-                        onChange={(e) => {
-                            const v = e.target.value;
-                            if (v === '') onClear();
-                            else if (/^#[0-9a-fA-F]{6}$/.test(v)) onChange(v);
-                        }}
-                        className={styles.hexInput}
-                        spellCheck={false}
-                    />
-                </div>
-            </div>
-            {isSet && (
-                <button type="button" onClick={onClear} className={styles.clearBtn} aria-label={`Clear ${token}`}>
-                    ✕
-                </button>
-            )}
-        </div>
+        <ColorPicker
+            label={label}
+            value={value}
+            fallback={fallback}
+            inherited={!value}
+            onChange={onChange}
+            onClear={onClear}
+        />
     );
 }
 

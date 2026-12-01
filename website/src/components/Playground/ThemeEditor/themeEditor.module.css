@@ -9,7 +9,7 @@
     font-family: var(--ifm-font-family-base);
 }
 
-.header {
+.sidebar .header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -17,12 +17,12 @@
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
-.headerText {
+.sidebar .headerText {
     flex: 1;
     min-width: 0;
 }
 
-.closeBtn {
+.sidebar .closeBtn {
     flex-shrink: 0;
     margin-left: 8px;
     margin-top: 2px;
@@ -36,24 +36,24 @@
     border-radius: 4px;
 }
 
-.closeBtn:hover {
+.sidebar .closeBtn:hover {
     color: var(--ifm-font-color-base);
     background: var(--ifm-color-emphasis-200);
 }
 
-.title {
+.sidebar .title {
     font-size: 1.05rem;
     font-weight: 700;
     margin: 0 0 0.25rem;
 }
 
-.subtitle {
+.sidebar .subtitle {
     font-size: 0.8rem;
     color: var(--ifm-color-emphasis-600);
     margin: 0;
 }
 
-.actions {
+.sidebar .actions {
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
     display: flex;
@@ -61,19 +61,19 @@
     gap: 0.5rem;
 }
 
-.darkToggleRow {
+.sidebar .darkToggleRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.darkToggleLabel {
+.sidebar .darkToggleLabel {
     font-size: 0.8rem;
     color: var(--ifm-color-emphasis-700);
 }
 
 /* Toggle switch */
-.toggleSwitch {
+.sidebar .toggleSwitch {
     position: relative;
     display: inline-block;
     width: 36px;
@@ -81,14 +81,14 @@
     cursor: pointer;
 }
 
-.toggleSwitch input {
+.sidebar .toggleSwitch input {
     opacity: 0;
     width: 0;
     height: 0;
     position: absolute;
 }
 
-.toggleSlider {
+.sidebar .toggleSlider {
     position: absolute;
     inset: 0;
     background: var(--ifm-color-emphasis-300);
@@ -96,7 +96,7 @@
     transition: background 0.2s;
 }
 
-.toggleSlider::before {
+.sidebar .toggleSlider::before {
     content: '';
     position: absolute;
     width: 14px;
@@ -108,15 +108,15 @@
     transition: transform 0.2s;
 }
 
-.toggleSwitch input:checked + .toggleSlider {
+.sidebar .toggleSwitch input:checked + .toggleSlider {
     background: var(--ifm-color-primary);
 }
 
-.toggleSwitch input:checked + .toggleSlider::before {
+.sidebar .toggleSwitch input:checked + .toggleSlider::before {
     transform: translateX(16px);
 }
 
-.select {
+.sidebar .select {
     width: 100%;
     padding: 0.4rem 0.5rem;
     border-radius: 6px;
@@ -127,13 +127,13 @@
     cursor: pointer;
 }
 
-.btnRow {
+.sidebar .btnRow {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
 }
 
-.btn {
+.sidebar .btn {
     flex: 1;
     padding: 0.35rem 0.6rem;
     border-radius: 6px;
@@ -146,27 +146,27 @@
     font-weight: 500;
 }
 
-.btn:hover {
+.sidebar .btn:hover {
     background: var(--ifm-color-emphasis-200);
 }
 
-.btnPrimary {
+.sidebar .btnPrimary {
     background: var(--ifm-color-primary);
     color: #fff;
     border-color: var(--ifm-color-primary);
 }
 
-.btnPrimary:hover {
+.sidebar .btnPrimary:hover {
     background: var(--ifm-color-primary-dark);
 }
 
-.btnSm {
+.sidebar .btnSm {
     flex: none;
     padding: 0.2rem 0.5rem;
     font-size: 0.75rem;
 }
 
-.export {
+.sidebar .export {
     padding: 0.75rem 1rem;
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
     background: var(--ifm-color-emphasis-100);
@@ -175,19 +175,19 @@
     gap: 0.4rem;
 }
 
-.exportHeader {
+.sidebar .exportHeader {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-top: 0.25rem;
 }
 
-.exportTitle {
+.sidebar .exportTitle {
     font-size: 0.8rem;
     font-weight: 600;
 }
 
-.exportCode {
+.sidebar .exportCode {
     width: 100%;
     font-family: var(--ifm-font-family-monospace);
     font-size: 0.72rem;
@@ -200,22 +200,22 @@
     resize: vertical;
 }
 
-.importNote {
+.sidebar .importNote {
     font-size: 0.72rem;
     color: var(--ifm-color-emphasis-700);
 }
 
-.sections {
+.sidebar .sections {
     flex: 1;
     overflow-y: auto;
     padding: 0.5rem 0;
 }
 
-.sections details {
+.sidebar .sections details {
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
-.sectionTitle {
+.sidebar .sectionTitle {
     padding: 0.6rem 1rem;
     font-size: 0.8rem;
     font-weight: 600;
@@ -228,21 +228,21 @@
     gap: 0.4rem;
 }
 
-.sectionTitle::before {
+.sidebar .sectionTitle::before {
     content: '\25B6';
     font-size: 0.55rem;
     transition: transform 0.15s;
 }
 
-.sections details[open] > .sectionTitle::before {
+.sidebar .sections details[open] > .sectionTitle::before {
     transform: rotate(90deg);
 }
 
-.sectionTitle::-webkit-details-marker {
+.sidebar .sectionTitle::-webkit-details-marker {
     display: none;
 }
 
-.sectionBody {
+.sidebar .sectionBody {
     padding: 0.5rem 1rem 0.75rem;
     display: flex;
     flex-wrap: wrap;
@@ -250,17 +250,17 @@
 }
 
 /* Range controls span full width */
-.sectionBody > *:has(input[type='range']) {
+.sidebar .sectionBody > *:has(input[type='range']) {
     width: 100%;
 }
 
-.control {
+.sidebar .control {
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
 }
 
-.label {
+.sidebar .label {
     font-size: 0.7rem;
     color: var(--ifm-color-emphasis-700);
     font-weight: 500;
@@ -269,40 +269,23 @@
     text-overflow: ellipsis;
 }
 
-.labelInherited {
+.sidebar .labelInherited {
     color: var(--ifm-color-emphasis-500);
     font-style: italic;
 }
 
-.colorRow {
+.sidebar .colorRow {
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    min-width: 0;
 }
 
-.colorInput {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    border: 1px solid var(--ifm-color-emphasis-300);
-    border-radius: 6px;
-    cursor: pointer;
-    background: none;
-    flex-shrink: 0;
-}
-
-.colorInput::-webkit-color-swatch-wrapper {
-    padding: 2px;
-}
-
-.colorInput::-webkit-color-swatch {
-    border: none;
-    border-radius: 4px;
-}
-
-.hexInput {
+.sidebar .hexInput {
     flex: 1;
     width: 80px;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 0.2rem 0.4rem;
     font-family: var(--ifm-font-family-monospace);
     font-size: 0.7rem;
@@ -312,45 +295,45 @@
     color: var(--ifm-font-color-base);
 }
 
-.rangeInput {
+.sidebar .rangeInput {
     width: 100%;
     cursor: pointer;
 }
 
 /* Component overrides section */
-.componentOverridesSection {
+.sidebar .componentOverridesSection {
     border-bottom: 1px solid var(--ifm-color-emphasis-200);
 }
 
-.componentOverridesHint {
+.sidebar .componentOverridesHint {
     padding: 0.35rem 1rem 0.5rem;
     font-size: 0.72rem;
     color: var(--ifm-color-emphasis-600);
     margin: 0;
 }
 
-.activeIndicator {
+.sidebar .activeIndicator {
     margin-left: 0.4rem;
     font-size: 0.6rem;
     color: var(--ifm-color-primary);
     vertical-align: middle;
 }
 
-.componentGroups {
+.sidebar .componentGroups {
     display: flex;
     flex-direction: column;
     gap: 0;
     padding: 0 0.75rem 0.75rem;
 }
 
-.componentGroup {
+.sidebar .componentGroup {
     border: 1px solid var(--ifm-color-emphasis-200);
     border-radius: 6px;
     margin-bottom: 0.4rem;
     overflow: hidden;
 }
 
-.componentGroupHeader {
+.sidebar .componentGroupHeader {
     padding: 0.4rem 0.6rem;
     font-size: 0.75rem;
     font-weight: 600;
@@ -363,16 +346,16 @@
     color: var(--ifm-font-color-base);
 }
 
-.componentGroupHeader::-webkit-details-marker {
+.sidebar .componentGroupHeader::-webkit-details-marker {
     display: none;
 }
 
-.groupActiveDot {
+.sidebar .groupActiveDot {
     font-size: 0.55rem;
     color: var(--ifm-color-primary);
 }
 
-.componentGroupBody {
+.sidebar .componentGroupBody {
     padding: 0.4rem 0.6rem 0.6rem;
     display: flex;
     flex-direction: column;
@@ -380,18 +363,7 @@
     border-top: 1px solid var(--ifm-color-emphasis-200);
 }
 
-.componentRow {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.3rem;
-}
-
-.componentRow > .control {
-    flex: 1;
-    min-width: 0;
-}
-
-.clearBtn {
+.sidebar .clearBtn {
     flex-shrink: 0;
     height: 28px;
     padding: 0 0.4rem;
@@ -404,7 +376,7 @@
     margin-bottom: 0;
 }
 
-.clearBtn:hover {
+.sidebar .clearBtn:hover {
     color: var(--ifm-font-color-base);
 }
 
@@ -419,64 +391,98 @@
         flex-shrink: 0;
     }
 
-    .sections {
+    .sidebar .sections {
         flex: 0 0 auto;
         overflow: visible;
     }
 
-    .closeBtn,
-    .btn,
-    .clearBtn {
+    .sidebar .header,
+    .sidebar .actions,
+    .sidebar .export {
+        padding-inline: 0.5rem;
+    }
+
+    .sidebar .btnRow {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar .btnRow .btnPrimary {
+        grid-column: 1 / -1;
+    }
+
+    .sidebar .btn {
+        font-size: 0.875rem;
+        white-space: nowrap;
+    }
+
+    .sidebar .sectionTitle {
+        padding-inline: 0.5rem;
+    }
+
+    .sidebar .sectionBody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding-inline: 0.5rem;
+        gap: 0.75rem;
+    }
+
+    .sidebar .closeBtn,
+    .sidebar .btn,
+    .sidebar .clearBtn {
         min-width: 44px;
         min-height: 44px;
     }
 
-    .closeBtn {
+    .sidebar .closeBtn {
         margin-top: 0;
     }
 
-    .clearBtn {
+    .sidebar .clearBtn {
         height: 44px;
     }
 
-    .select,
-    .hexInput,
-    .exportCode {
+    .sidebar .select,
+    .sidebar .hexInput,
+    .sidebar .exportCode {
         min-height: 44px;
         font-size: 16px;
     }
 
-    .control {
+    .sidebar .control {
         min-width: 0;
         max-width: 100%;
     }
 
-    .hexInput {
-        min-width: 0;
+    .sidebar .label {
+        font-size: 0.875rem;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        overflow-wrap: break-word;
     }
 
-    .colorInput {
-        width: 44px;
-        height: 44px;
+    .sidebar .hexInput {
+        width: 0;
     }
 
-    .rangeInput,
-    .sectionTitle,
-    .componentGroupHeader {
+    .sidebar .rangeInput,
+    .sidebar .sectionTitle,
+    .sidebar .componentGroupHeader {
         min-height: 44px;
     }
 
-    .toggleSwitch {
+    .sidebar .toggleSwitch {
         width: 44px;
         height: 44px;
     }
 
-    .toggleSlider {
+    .sidebar .toggleSlider {
         inset: 12px 4px;
     }
 
     .sidebar :is(button, input, select, textarea, summary):focus-visible,
-    .toggleSwitch input:focus-visible + .toggleSlider {
+    .sidebar .toggleSwitch input:focus-visible + .toggleSlider {
         outline: 2px solid var(--ifm-color-primary);
         outline-offset: 2px;
     }
