@@ -1,4 +1,5 @@
-.header {
+/* Preserve the header border and typography above the shared UI reset. */
+.header.header {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -14,12 +15,10 @@
 }
 
 .title {
-    margin: 0;
-    font: inherit;
-    font-weight: 600;
+    display: none;
 }
 
-.collapseButton {
+.header .collapseButton {
     display: none;
 }
 
@@ -27,65 +26,61 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
 }
 
-.select {
-    height: 36px;
-    min-height: 36px;
-    box-sizing: border-box;
-    padding: 3px 8px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--ifm-global-radius);
-    background: var(--ifm-background-color);
-    color: var(--ifm-font-color-base);
-    font: inherit;
-    cursor: pointer;
-}
-
-.iconControl,
 .selectControl {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
+    
 }
 
-.iconControl {
-    width: 44px;
+.header .iconActions {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     flex-shrink: 0;
 }
 
-.iconButton {
+.header .selectControl {
+    min-width: 96px;
+}
+
+.header .iconActions .iconButton {
     position: relative;
-    width: 36px;
-    height: 36px;
     padding: 0;
     border: 0;
+    width: 28px;
+    height: 28px;
     border-radius: var(--ifm-global-radius);
     background: transparent;
     color: var(--ifm-font-color-base);
 }
 
-/* Preserve a 44px hit area while matching the dropdown's 36px visual height. */
-.iconButton::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
+.header .iconActions .iconButton svg {
+    width: 14px;
+    height: 14px;
 }
 
-.iconButton:hover:not(:disabled) {
+/* Keep a 44px vertical hit area for the compact buttons. */
+.header .iconActions .iconButton::after {
+    content: '';
+    position: absolute;
+    inset: -8px -1px;
+}
+
+.header .iconActions .iconButton:hover:not(:disabled) {
     background: var(--ifm-color-emphasis-200);
 }
 
-.iconButton:disabled {
+.header .iconActions .iconButton:disabled {
     opacity: 0.4;
     cursor: default;
 }
 
-.iconButton:focus-visible,
-.select:focus-visible,
-.collapseButton:focus-visible {
+.header .iconActions .iconButton:focus-visible,
+.header .collapseButton:focus-visible {
     outline: 2px solid var(--ifm-color-primary);
     outline-offset: 2px;
 }
@@ -95,6 +90,11 @@
     align-items: center;
     gap: 8px;
     margin: 0;
+}
+
+.header .formatLabel > label {
+    font: inherit;
+    white-space: nowrap;
 }
 
 .status {
@@ -109,61 +109,51 @@
     border: 0;
 }
 
+@media (min-width: 997px) {
+    .header:not(:has(.actions)) {
+        display: none;
+    }
+
+    .header .actions {
+        margin-inline-start: auto;
+    }
+}
+
 @media (max-width: 996px) {
-    .header {
+    .header.header {
         padding: 4px 12px;
         gap: 4px 8px;
     }
 
-    .title {
-        display: none;
-    }
-
-    .collapseButton {
+    .header .collapseButton {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        min-height: 44px;
+        /*min-height: 44px;*/
         padding: 0;
         border: 0;
         background: transparent;
         color: var(--ifm-font-color-base);
         font: inherit;
-        font-weight: 600;
+        font-weight: 700;
         cursor: pointer;
     }
 
-    .collapseButton svg {
+    .header .collapseButton svg {
         transition: transform 150ms ease;
     }
 
-    .collapseButton[aria-expanded='false'] svg {
+    .header .collapseButton[aria-expanded='false'] svg {
         transform: rotate(-90deg);
     }
 
     .actions {
-        align-items: flex-end;
-        gap: 8px;
+        align-items: center;
+        gap: 4px;
     }
 
     .actions[data-expanded='false'] {
         display: none;
     }
 
-    .select {
-        width: 100%;
-        font-size: 16px;
-    }
-
-    .formatLabel {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-    }
-
-    .formatLabel > span:first-child {
-        font-size: 0.7rem;
-        line-height: 1rem;
-        white-space: nowrap;
-    }
 }

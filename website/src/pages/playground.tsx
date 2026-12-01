@@ -127,6 +127,8 @@ export default function Playground() {
             ?.focus({ preventScroll: true });
 
         const handleKeyDown = (event: KeyboardEvent) => {
+            // Portalled dropdowns handle their own Escape and Tab navigation.
+            if (event.defaultPrevented || settings.querySelector('[data-playground-select-open]')) return;
             if (event.key === 'Escape') {
                 event.preventDefault();
                 setOpenPanel(null);

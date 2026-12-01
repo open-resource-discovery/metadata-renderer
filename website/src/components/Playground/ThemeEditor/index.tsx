@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type JSX, type RefObject } from 'reac
 import type { RendererTheme } from '@open-resource-discovery/metadata-renderer';
 import { ADAPTERS } from './adapters/registry';
 import type { ThemeAdapter } from './adapters/types';
+import PlaygroundSelect from '../PlaygroundSelect';
 import ColorPicker from './ColorPicker';
 import styles from './themeEditor.module.css';
 
@@ -860,16 +861,14 @@ export default function ThemeEditor({ target, onThemeChange, file: _file, onClos
 
             {/* Actions */}
             <div className={styles.actions}>
-                <select value={activePreset} onChange={(e) => applyPreset(e.target.value)} className={styles.select}>
-                    <option value="" disabled>
-                        Select preset...
-                    </option>
-                    {PRESETS.map((p) => (
-                        <option key={p.label} value={p.label}>
-                            {p.label}
-                        </option>
-                    ))}
-                </select>
+                <PlaygroundSelect
+                    label="Theme preset"
+                    value={activePreset}
+                    onChange={applyPreset}
+                    items={PRESETS.map((preset) => ({ value: preset.label, label: preset.label }))}
+                    placeholder="Select preset..."
+                    fullWidth
+                />
                 <div className={styles.btnRow}>
                     <button
                         onClick={initFromTarget}

@@ -172,18 +172,6 @@
     cursor: pointer;
 }
 
-/* Select */
-.select {
-    width: 100%;
-    padding: 0.3rem 0.5rem;
-    border-radius: 6px;
-    border: 1px solid var(--ifm-color-emphasis-300);
-    background: var(--ifm-background-color);
-    color: var(--ifm-font-color-base);
-    font-size: 0.8rem;
-    cursor: pointer;
-}
-
 /* Text input */
 .textInput {
     width: 100%;
@@ -233,7 +221,6 @@
         flex-wrap: wrap;
     }
 
-    .select,
     .textInput {
         min-height: 44px;
         font-size: 16px;

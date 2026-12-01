@@ -199,8 +199,8 @@
     display: none;
 }
 
-.SettingsHeader,
-.SettingsTabs {
+.ThemePanel .SettingsHeader,
+.ThemePanel .SettingsTabs {
     display: none;
 }
 
@@ -385,8 +385,8 @@
         overflow: hidden;
     }
 
-    .SettingsHeader,
-    .SettingsTabs {
+    .ThemePanel .SettingsHeader,
+    .ThemePanel .SettingsTabs {
         display: flex;
         align-items: center;
         flex-shrink: 0;
@@ -395,23 +395,25 @@
         border-bottom: 1px solid var(--color-border);
     }
 
-    .SettingsHeader {
+    .ThemePanel .SettingsHeader {
         justify-content: space-between;
     }
 
-    .SettingsHeader h2 {
+    .ThemePanel .SettingsHeader h2 {
         margin: 0;
-        font-size: 1rem;
+        font-size: 1.125rem;
+        font-weight: 700;
     }
 
-    .SettingsClose {
+    .ThemePanel .SettingsHeader .SettingsClose {
         width: 36px;
         height: 36px;
         padding: 0;
+        margin-inline-end: -20px;
         color: var(--ifm-font-color-base);
     }
 
-    .SettingsTabs {
+    .ThemePanel .SettingsTabs {
         height: auto;
         min-height: 44px;
         border-radius: 0;
@@ -419,7 +421,7 @@
         overflow: visible;
     }
 
-    .SettingsTabs button {
+    .ThemePanel .SettingsTabs button {
         min-height: 44px;
         padding: 6px 12px;
         border: 0;
@@ -432,11 +434,11 @@
         cursor: pointer;
     }
 
-    .SettingsTabs button {
+    .ThemePanel .SettingsTabs button {
         flex: 1;
     }
 
-    .SettingsTabs button[data-active] {
+    .ThemePanel .SettingsTabs button[data-active] {
         border-bottom-color: var(--ifm-color-primary);
         color: var(--ifm-color-primary);
         background: transparent;
@@ -444,8 +446,8 @@
         font-weight: 600;
     }
 
-    .SettingsHeader button:focus-visible,
-    .SettingsTabs button:focus-visible {
+    .ThemePanel .SettingsHeader button:focus-visible,
+    .ThemePanel .SettingsTabs button:focus-visible {
         outline: 2px solid var(--ifm-color-primary);
         outline-offset: 2px;
     }

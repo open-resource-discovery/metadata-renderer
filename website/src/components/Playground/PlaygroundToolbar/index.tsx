@@ -1,9 +1,10 @@
-import type { RefObject } from 'react';
+import { useId, type RefObject } from 'react';
 import { useColorMode } from '@docusaurus/theme-common';
 import { IconButton } from '@open-resource-discovery/ui-components';
 import '@open-resource-discovery/ui-components/styles';
 import { Settings } from 'lucide-react';
 import type { MetaTypeChoice } from '@site/src/components/Playground/editorComponent';
+import PlaygroundSelect from '../PlaygroundSelect';
 import style from './toolbar.module.css';
 
 type Props = {
@@ -26,27 +27,32 @@ export default function PlaygroundToolbar({
     settingsButtonRef,
 }: Props) {
     const { colorMode } = useColorMode();
+    const typeSelectId = useId();
     return (
         <div className={`ord-ui ${colorMode === 'dark' ? 'dark ' : ''}${style.header}`}>
             <div className={style.headerLeft}>
-                <button
-                    type="button"
-                    className={style.themeToggle}
-                    onClick={onToggleTheme}
-                    aria-expanded={openPanel === 'theme'}
-                    aria-controls="playground-settings"
-                >
-                    Theme Editor
-                </button>
-                <button
-                    type="button"
-                    className={style.themeToggle}
-                    onClick={onToggleOptions}
-                    aria-expanded={openPanel === 'options'}
-                    aria-controls="playground-settings"
-                >
-                    Options
-                </button>
+                {openPanel !== 'theme' && (
+                    <button
+                        type="button"
+                        className={style.themeToggle}
+                        onClick={onToggleTheme}
+                        aria-expanded={openPanel === 'theme'}
+                        aria-controls="playground-settings"
+                    >
+                        Theme Editor
+                    </button>
+                )}
+                {openPanel !== 'options' && (
+                    <button
+                        type="button"
+                        className={style.themeToggle}
+                        onClick={onToggleOptions}
+                        aria-expanded={openPanel === 'options'}
+                        aria-controls="playground-settings"
+                    >
+                        Options
+                    </button>
+                )}
             </div>
             <div className={style.mobileActions}>
                 <IconButton
@@ -62,27 +68,25 @@ export default function PlaygroundToolbar({
                 />
             </div>
             <div className={style.headerRight}>
-                <label className={style.typeLabel}>
-                    <span>Type</span>
-                    <select
-                        className={style['select-format']}
-                        aria-label="Metadata type"
+                <div className={style.typeLabel}>
+                    <label htmlFor={typeSelectId}>Type</label>
+                    <PlaygroundSelect
+                        id={typeSelectId}
+                        className={style.typeSelect}
+                        label="Metadata type"
                         value={metaType}
-                        onChange={(event) => onMetaTypeChange(event.target.value as MetaTypeChoice)}
-                    >
-                        {metaType === '' && (
-                            <option value="" disabled>
-                                Select type
-                            </option>
-                        )}
-                        <option value="auto">Automatic detection</option>
-                        <option value="openapi">OpenAPI</option>
-                        <option value="csn">CSN Interop</option>
-                        <option value="asyncapi">AsyncAPI</option>
-                        <option value="a2a">A2A</option>
-                        <option value="mcp">MCP</option>
-                    </select>
-                </label>
+                        onChange={(value) => onMetaTypeChange(value as MetaTypeChoice)}
+                        placeholder="Select type"
+                        items={[
+                            { value: 'auto', label: 'Automatic detection' },
+                            { value: 'openapi', label: 'OpenAPI' },
+                            { value: 'csn', label: 'CSN Interop' },
+                            { value: 'asyncapi', label: 'AsyncAPI' },
+                            { value: 'a2a', label: 'A2A' },
+                            { value: 'mcp', label: 'MCP' },
+                        ]}
+                    />
+                </div>
             </div>
         </div>
     );

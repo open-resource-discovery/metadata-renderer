@@ -116,17 +116,6 @@
     transform: translateX(16px);
 }
 
-.sidebar .select {
-    width: 100%;
-    padding: 0.4rem 0.5rem;
-    border-radius: 6px;
-    border: 1px solid var(--ifm-color-emphasis-300);
-    background: var(--ifm-background-color);
-    color: var(--ifm-font-color-base);
-    font-size: 0.85rem;
-    cursor: pointer;
-}
-
 .sidebar .btnRow {
     display: flex;
     flex-wrap: wrap;
@@ -442,7 +431,6 @@
         height: 44px;
     }
 
-    .sidebar .select,
     .sidebar .hexInput,
     .sidebar .exportCode {
         min-height: 44px;

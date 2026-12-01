@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useColorMode } from '@docusaurus/theme-common';
 import { IconButton, type CopyState } from '@open-resource-discovery/ui-components';
 import '@open-resource-discovery/ui-components/styles';
 import { Check, Copy, RotateCcw, X } from 'lucide-react';
 import type { FileFormats } from '@site/src/components/Playground/example';
+import PlaygroundSelect from '../PlaygroundSelect';
 import styles from './paneHeader.module.css';
 
 type Props = {
@@ -51,6 +52,7 @@ type EditorActionsProps = {
 
 export function EditorActions({ fileFormat, onFileFormatChange, isEmpty, onCopy, onClear }: EditorActionsProps) {
     const [copyState, setCopyState] = useState<CopyState>('idle');
+    const formatSelectId = useId();
     const copyTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
@@ -72,7 +74,7 @@ export function EditorActions({ fileFormat, onFileFormatChange, isEmpty, onCopy,
 
     return (
         <>
-            <span className={styles.iconControl}>
+            <div className={styles.iconActions}>
                 <IconButton
                     className={styles.iconButton}
                     icon={copyState === 'error' ? <X aria-hidden="true" /> : <Copy aria-hidden="true" />}
@@ -93,8 +95,6 @@ export function EditorActions({ fileFormat, onFileFormatChange, isEmpty, onCopy,
                               : ''}
                     </span>
                 </IconButton>
-            </span>
-            <span className={styles.iconControl}>
                 <IconButton
                     className={styles.iconButton}
                     icon={<RotateCcw aria-hidden="true" />}
@@ -103,21 +103,23 @@ export function EditorActions({ fileFormat, onFileFormatChange, isEmpty, onCopy,
                     onClick={onClear}
                     disabled={isEmpty}
                 />
-            </span>
-            <label className={styles.formatLabel}>
-                <span>Syntax Highlight</span>
-                <span className={styles.selectControl}>
-                    <select
-                        className={styles.select}
-                        aria-label="Syntax highlighting format"
+            </div>
+            <div className={styles.formatLabel}>
+                <label htmlFor={formatSelectId}>Syntax Highlight</label>
+                <div className={styles.selectControl}>
+                    <PlaygroundSelect
+                        id={formatSelectId}
+                        label="Syntax highlighting format"
                         value={fileFormat}
-                        onChange={(event) => onFileFormatChange(event.target.value as FileFormats)}
-                    >
-                        <option value="json">JSON</option>
-                        <option value="yaml">YAML</option>
-                    </select>
-                </span>
-            </label>
+                        onChange={(value) => onFileFormatChange(value as FileFormats)}
+                        items={[
+                            { value: 'json', label: 'JSON' },
+                            { value: 'yaml', label: 'YAML' },
+                        ]}
+                        fullWidth
+                    />
+                </div>
+            </div>
         </>
     );
 }

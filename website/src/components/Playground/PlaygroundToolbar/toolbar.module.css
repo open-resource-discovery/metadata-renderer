@@ -1,4 +1,5 @@
-.header {
+/* The toolbar root shares an element with the shared UI reset. */
+.header.header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -13,20 +14,20 @@
     border-bottom: 1px solid var(--color-border);
 }
 
-.headerLeft {
+.header .headerLeft {
     display: flex;
     align-items: center;
     gap: 1ch;
 }
 
-.headerRight {
+.header .headerRight {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 1ch;
 }
 
-.typeLabel {
+.header .typeLabel {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -34,11 +35,19 @@
     min-width: 0;
 }
 
-.mobileActions {
+.header .typeLabel > label {
+    flex-shrink: 0;
+}
+
+.header .typeSelect {
+    width: 220px;
+}
+
+.header .mobileActions {
     display: none;
 }
 
-.themeToggle {
+.header .themeToggle {
     border: 1px solid var(--border, var(--ifm-color-emphasis-300));
     border-radius: var(--ifm-global-radius);
     background-color: var(--muted, var(--ifm-background-color));
@@ -49,39 +58,28 @@
     font: inherit;
 }
 
-.themeToggle:hover:not(:disabled) {
+.header .themeToggle:hover:not(:disabled) {
     background-color: var(--ifm-color-emphasis-200);
 }
 
-.themeToggle[aria-expanded='true'],
-.settingsButton[aria-expanded='true'] {
+.header .themeToggle[aria-expanded='true'],
+.header .settingsButton[aria-expanded='true'] {
     border-color: var(--ifm-color-primary);
     color: var(--ifm-color-primary);
 }
 
-.themeToggle:focus-visible,
-.settingsButton:focus-visible,
-.select-format:focus-visible {
+.header .themeToggle:focus-visible,
+.header .settingsButton:focus-visible {
     outline: 2px solid var(--ifm-color-primary);
     outline-offset: 2px;
 }
 
-.themeToggle:disabled {
+.header .themeToggle:disabled {
     opacity: 0.4;
     cursor: default;
 }
 
-.select-format {
-    border: 1px solid var(--border, var(--ifm-color-emphasis-300));
-    border-radius: var(--ifm-global-radius);
-    background-color: var(--muted, var(--ifm-background-color));
-    color: var(--foreground, var(--ifm-font-color-base));
-    font: inherit;
-    padding: 3px 6px 4px 6px;
-    min-height: 32px;
-}
-
-.settingsButton {
+.header .settingsButton {
     position: relative;
     height: 36px;
     width: 36px;
@@ -92,28 +90,28 @@
     color: var(--ifm-font-color-base);
 }
 
-.settingsButton::after {
+.header .settingsButton::after {
     content: '';
     position: absolute;
     inset: -4px;
 }
 
-.settingsButton:hover {
+.header .settingsButton:hover {
     background: var(--ifm-color-emphasis-200);
 }
 
 @media (max-width: 996px) {
-    .header {
+    .header.header {
         padding: 8px 12px;
         flex-wrap: nowrap;
         gap: 8px;
     }
 
-    .headerLeft {
+    .header .headerLeft {
         display: none;
     }
 
-    .mobileActions {
+    .header .mobileActions {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -122,24 +120,19 @@
         min-height: 44px;
     }
 
-    .headerRight {
+    .header .headerRight {
         flex: 1;
         min-width: 0;
         justify-content: flex-end;
     }
 
-    .typeLabel {
+    .header .typeLabel {
         width: 100%;
         justify-content: flex-end;
     }
 
-    .select-format {
-        min-width: 0;
-        max-width: 100%;
+    .header .typeSelect {
         flex: 1;
-        height: 36px;
-        min-height: 36px;
-        box-sizing: border-box;
-        font-size: 16px;
+        width: auto;
     }
 }

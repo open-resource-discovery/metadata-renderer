@@ -5,6 +5,7 @@ import {
     sapAsyncApiAttributesConfig,
     sapCsnAttributesConfig,
 } from '@open-resource-discovery/metadata-renderer';
+import PlaygroundSelect from '@site/src/components/Playground/PlaygroundSelect';
 import s from './optionsEditor.module.css';
 
 type Props = {
@@ -321,35 +322,39 @@ export default function OptionsEditor({
                     <div className={s.sectionBody}>
                         <div>
                             <div className={s.inputLabel}>Show servers</div>
-                            <select
-                                className={s.select}
+                            <PlaygroundSelect
+                                label="Show servers"
+                                fullWidth
                                 value={asyncShowServers}
-                                onChange={(e) => {
-                                    const v = e.target.value as typeof asyncShowServers;
+                                onChange={(next) => {
+                                    const v = next as typeof asyncShowServers;
                                     setAsyncShowServers(v);
                                     emit({ asyncShowServers: v });
                                 }}
-                            >
-                                <option value="byDefault">By default</option>
-                                <option value="bySpecTags">By spec tags</option>
-                                <option value="byServersTags">By servers tags</option>
-                            </select>
+                                items={[
+                                    { value: 'byDefault', label: 'By default' },
+                                    { value: 'bySpecTags', label: 'By spec tags' },
+                                    { value: 'byServersTags', label: 'By servers tags' },
+                                ]}
+                            />
                         </div>
                         <div>
                             <div className={s.inputLabel}>Show operations</div>
-                            <select
-                                className={s.select}
+                            <PlaygroundSelect
+                                label="Show operations"
+                                fullWidth
                                 value={asyncShowOperations}
-                                onChange={(e) => {
-                                    const v = e.target.value as typeof asyncShowOperations;
+                                onChange={(next) => {
+                                    const v = next as typeof asyncShowOperations;
                                     setAsyncShowOperations(v);
                                     emit({ asyncShowOperations: v });
                                 }}
-                            >
-                                <option value="byDefault">By default</option>
-                                <option value="bySpecTags">By spec tags</option>
-                                <option value="byOperationsTags">By operations tags</option>
-                            </select>
+                                items={[
+                                    { value: 'byDefault', label: 'By default' },
+                                    { value: 'bySpecTags', label: 'By spec tags' },
+                                    { value: 'byOperationsTags', label: 'By operations tags' },
+                                ]}
+                            />
                         </div>
                     </div>
                 </details>
