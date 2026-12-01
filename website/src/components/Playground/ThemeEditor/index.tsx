@@ -632,9 +632,7 @@ function ColorControl({
     value: string;
     onChange: (name: string, value: string) => void;
 }): JSX.Element {
-    return (
-        <ColorPicker label={def.label} value={value} onChange={(next) => onChange(def.name, next)} />
-    );
+    return <ColorPicker label={def.label} value={value} onChange={(next) => onChange(def.name, next)} />;
 }
 
 function RangeControl({

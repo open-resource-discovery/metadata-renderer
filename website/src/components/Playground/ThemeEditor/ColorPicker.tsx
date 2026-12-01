@@ -35,7 +35,11 @@ function hsvToHex({ hue, saturation, brightness }: HSV): string {
         [chroma, 0, secondary],
     ][Math.floor(segment)];
     return `#${channels
-        .map((channel) => Math.round((channel + value - chroma) * 255).toString(16).padStart(2, '0'))
+        .map((channel) =>
+            Math.round((channel + value - chroma) * 255)
+                .toString(16)
+                .padStart(2, '0'),
+        )
         .join('')}`;
 }
 
