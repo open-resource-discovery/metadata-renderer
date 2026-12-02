@@ -2,7 +2,16 @@ import { withCustomConfig } from '@sap/eslint-config';
 
 export default withCustomConfig([
     {
-        ignores: ['**/dist', '**/dist-demo', '**/build', '**/.docusaurus', '**/node_modules', '**/vendor'],
+        ignores: [
+            '**/dist',
+            '**/dist-demo',
+            '**/build',
+            '**/.docusaurus',
+            '**/node_modules',
+            '**/vendor',
+            '**/playwright-report',
+            '**/test-results',
+        ],
     },
     {
         files: ['**/*.ts', '**/*.tsx'],
