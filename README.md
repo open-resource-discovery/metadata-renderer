@@ -84,7 +84,10 @@ npm run build            # Build library to dist/
 npm test                 # Run unit tests
 npm run typecheck        # TypeScript check
 npm run website:start    # Start the Docusaurus docs site locally
+npm run test:playground  # Build the website and run its browser regression tests
 ```
+
+See [the playground test guide](website/tests/playground/README.md) for browser installation and focused test runs.
 
 ## Contributing
 
