@@ -1,5 +1,6 @@
 .container {
     flex: 1;
+    min-width: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -9,6 +10,7 @@
 .editorWrapper {
     position: relative;
     flex: 1;
+    min-width: 0;
     min-height: 0;
     overflow: hidden;
     background: var(--color-bg-primary);
@@ -52,10 +54,12 @@
 
 .emptyStateOverlay {
     position: absolute;
+    /* Leave the first editor lines available for typing and pasting. */
     inset: 48px 0 0;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    overscroll-behavior: contain;
     z-index: 1;
     pointer-events: none;
 }
@@ -73,66 +77,120 @@
     text-align: center;
     container: example-picker / inline-size;
     pointer-events: auto;
+}
 
-    h3 {
-        margin: 0;
-        font-size: clamp(1rem, 1.5vw, 1.25rem);
-        line-height: 1.4;
+.empty-state h3 {
+    margin: 0;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.4;
+}
+
+.label {
+    color: var(--muted-foreground, var(--ifm-color-emphasis-600));
+}
+
+.examples {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(80px, 10vw, 150px));
+    max-width: 100%;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1rem;
+}
+
+/* Keep all six examples in complete rows as the desktop editor panel resizes. */
+@container example-picker (min-width: calc(2 * clamp(80px, 10vw, 150px) + 8px)) {
+    .examples {
+        grid-template-columns: repeat(2, minmax(0, clamp(80px, 10vw, 150px)));
+    }
+}
+
+@container example-picker (min-width: calc(3 * clamp(80px, 10vw, 150px) + 16px)) {
+    .examples {
+        grid-template-columns: repeat(3, minmax(0, clamp(80px, 10vw, 150px)));
+    }
+}
+
+@container example-picker (min-width: calc(6 * clamp(80px, 10vw, 150px) + 40px)) {
+    .examples {
+        grid-template-columns: repeat(6, minmax(0, clamp(80px, 10vw, 150px)));
+    }
+}
+
+.example-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: clamp(80px, 10vw, 100px);
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 2px solid var(--border, var(--ifm-color-emphasis-300));
+    border-radius: var(--ifm-global-radius);
+    background: var(--color-bg-primary);
+    padding: 8px 12px;
+    cursor: pointer;
+    color: var(--foreground, var(--ifm-font-color-base));
+    font: inherit;
+    font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+    text-align: center;
+}
+
+.example-button:hover {
+    background: var(--muted, var(--ifm-color-emphasis-100));
+    border-color: var(--primary, var(--ifm-color-primary));
+    box-shadow: 0 4px 12px #0000001a;
+    transform: translateY(-2px);
+}
+
+.example-button:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+}
+
+.img {
+    height: 40px;
+    width: 100%;
+}
+
+@media (max-width: 996px), (max-height: 600px) {
+    .editorWrapper[data-empty='true'] {
+        min-height: 0;
     }
 
-    .label {
-        color: var(--muted-foreground, var(--ifm-color-emphasis-600));
+    .emptyStateOverlay {
+        inset: 52px 12px 12px;
+        align-items: center;
+    }
+
+    .empty-state {
+        max-width: 480px;
+        padding: 4px;
+    }
+
+    .empty-state h3 {
+        font-size: clamp(1rem, 2vw, 1.25rem);
     }
 
     .examples {
-        display: grid;
-        grid-template-columns: minmax(0, clamp(80px, 10vw, 150px));
-        max-width: 100%;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 1rem;
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 12px;
+    }
 
-        /* Keep all six examples in complete rows as the editor panel resizes. */
-        @container example-picker (min-width: calc(2 * clamp(80px, 10vw, 150px) + 8px)) {
-            grid-template-columns: repeat(2, minmax(0, clamp(80px, 10vw, 150px)));
-        }
+    .example-button {
+        gap: 4px;
+        min-height: 68px;
+        padding: 6px 4px;
+        font-size: 0.8125rem;
+    }
 
-        @container example-picker (min-width: calc(3 * clamp(80px, 10vw, 150px) + 16px)) {
-            grid-template-columns: repeat(3, minmax(0, clamp(80px, 10vw, 150px)));
-        }
+    .example-button:hover {
+        transform: none;
+    }
 
-        @container example-picker (min-width: calc(6 * clamp(80px, 10vw, 150px) + 40px)) {
-            grid-template-columns: repeat(6, minmax(0, clamp(80px, 10vw, 150px)));
-        }
-
-        .example-button {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: clamp(80px, 10vw, 100px);
-            width: auto;
-            min-width: 0;
-            box-sizing: border-box;
-            border: 2px solid var(--border, var(--ifm-color-emphasis-300));
-            border-radius: var(--ifm-global-radius);
-            padding: 8px 12px;
-            cursor: pointer;
-            color: var(--foreground, var(--ifm-font-color-base));
-            font-size: clamp(0.85rem, 1.6vw, 0.95rem);
-            text-align: center;
-
-            &:hover {
-                background: var(--muted, var(--ifm-color-emphasis-100));
-                border-color: var(--primary, var(--ifm-color-primary));
-                box-shadow: 0 4px 12px #0000001a;
-                transform: translateY(-2px);
-            }
-
-            .img {
-                height: 40px;
-                width: 100%;
-            }
-        }
+    .img {
+        height: 28px;
     }
 }

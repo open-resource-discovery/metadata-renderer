@@ -3,6 +3,8 @@ import { useColorMode } from '@docusaurus/theme-common';
 import type { RendererTheme } from '@open-resource-discovery/metadata-renderer';
 import { ADAPTERS } from './adapters/registry';
 import type { ThemeAdapter } from './adapters/types';
+import PlaygroundSelect from '../PlaygroundSelect';
+import ColorPicker from './ColorPicker';
 import styles from './themeEditor.module.css';
 
 interface VarDef {
@@ -632,29 +634,7 @@ function ColorControl({
     value: string;
     onChange: (name: string, value: string) => void;
 }): JSX.Element {
-    return (
-        <div className={styles.control}>
-            <label className={styles.label}>{def.label}</label>
-            <div className={styles.colorRow}>
-                <input
-                    type="color"
-                    value={/^#[0-9a-fA-F]{6}$/.test(value) ? value : '#000000'}
-                    onChange={(e) => onChange(def.name, e.target.value)}
-                    className={styles.colorInput}
-                />
-                <input
-                    type="text"
-                    value={value}
-                    onChange={(e) => {
-                        const v = e.target.value;
-                        if (/^#[0-9a-fA-F]{6}$/.test(v)) onChange(def.name, v);
-                    }}
-                    className={styles.hexInput}
-                    spellCheck={false}
-                />
-            </div>
-        </div>
-    );
+    return <ColorPicker label={def.label} value={value} onChange={(next) => onChange(def.name, next)} />;
 }
 
 function RangeControl({
@@ -699,44 +679,20 @@ function ComponentColorControl({
     onClear: () => void;
 }): JSX.Element {
     const label = token.replace('--ord-', '').replace(/-/g, ' ');
-    const isSet = Boolean(value);
-    const displayValue = isSet ? value : fallback;
     return (
-        <div className={styles.componentRow}>
-            <div className={styles.control}>
-                <label className={`${styles.label}${isSet ? '' : ` ${styles.labelInherited}`}`}>{label}</label>
-                <div className={styles.colorRow}>
-                    <input
-                        type="color"
-                        value={/^#[0-9a-fA-F]{6}$/.test(displayValue) ? displayValue : '#000000'}
-                        onChange={(e) => onChange(e.target.value)}
-                        className={styles.colorInput}
-                    />
-                    <input
-                        type="text"
-                        value={value}
-                        placeholder={fallback || '#000000'}
-                        onChange={(e) => {
-                            const v = e.target.value;
-                            if (v === '') onClear();
-                            else if (/^#[0-9a-fA-F]{6}$/.test(v)) onChange(v);
-                        }}
-                        className={styles.hexInput}
-                        spellCheck={false}
-                    />
-                </div>
-            </div>
-            {isSet && (
-                <button type="button" onClick={onClear} className={styles.clearBtn} aria-label={`Clear ${token}`}>
-                    ✕
-                </button>
-            )}
-        </div>
+        <ColorPicker
+            label={label}
+            value={value}
+            fallback={fallback}
+            inherited={!value}
+            onChange={onChange}
+            onClear={onClear}
+        />
     );
 }
 
 type Props = {
-    target?: RefObject<HTMLDivElement>;
+    target?: RefObject<HTMLDivElement | null>;
     onThemeChange: (theme: RendererTheme) => void;
     file?: string;
     onClose?: () => void;
@@ -930,16 +886,14 @@ export default function ThemeEditor({ target, onThemeChange, file: _file, onClos
 
             {/* Actions */}
             <div className={styles.actions}>
-                <select value={activePreset} onChange={(e) => applyPreset(e.target.value)} className={styles.select}>
-                    <option value="" disabled>
-                        Select preset...
-                    </option>
-                    {PRESETS.map((p) => (
-                        <option key={p.label} value={p.label}>
-                            {p.label}
-                        </option>
-                    ))}
-                </select>
+                <PlaygroundSelect
+                    label="Theme preset"
+                    value={activePreset}
+                    onChange={applyPreset}
+                    items={PRESETS.map((preset) => ({ value: preset.label, label: preset.label }))}
+                    placeholder="Select preset..."
+                    fullWidth
+                />
                 <div className={styles.btnRow}>
                     <button
                         onClick={initFromTarget}

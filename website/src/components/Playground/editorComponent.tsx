@@ -34,61 +34,80 @@ const EditorComponent = forwardRef<EditorHandle, Props>(function EditorComponent
 ) {
     const { colorMode } = useColorMode();
     const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
+    const editorReadyRef = useRef(false);
+    const latestValueRef = useRef('');
+    const appliedExampleIdRef = useRef<ExampleId | undefined>(undefined);
     const changeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [isEditorReady, setIsEditorReady] = useState(false);
+
+    const cancelPendingChange = useCallback(() => {
+        if (changeTimeoutRef.current !== null) {
+            clearTimeout(changeTimeoutRef.current);
+            changeTimeoutRef.current = null;
+        }
+    }, []);
 
     const loadExample = useCallback(
         (example: FileExample) => {
             if (!editorRef.current) return;
 
+            cancelPendingChange();
+            latestValueRef.current = example.content;
             onFileFormatChange(example.extension);
             editorRef.current.setValue(example.content);
-            if (changeTimeoutRef.current !== null) {
-                clearTimeout(changeTimeoutRef.current);
-                changeTimeoutRef.current = null;
-            }
+            // setValue also emits a model change; examples bypass the typing debounce.
+            cancelPendingChange();
             onIsEmptyChange(false);
             onChange(example.content);
         },
-        [onFileFormatChange, onIsEmptyChange, onChange],
+        [cancelPendingChange, onFileFormatChange, onIsEmptyChange, onChange],
     );
 
     useEffect(() => {
-        if (isEditorReady && selectedExample) {
-            loadExample(selectedExample);
-        }
+        if (!isEditorReady) return;
+        const nextExampleId = selectedExample?.id;
+        if (nextExampleId === appliedExampleIdRef.current) return;
+        appliedExampleIdRef.current = nextExampleId;
+        if (selectedExample) loadExample(selectedExample);
     }, [isEditorReady, selectedExample, loadExample]);
 
-    useEffect(
-        () => () => {
-            if (changeTimeoutRef.current !== null) {
-                clearTimeout(changeTimeoutRef.current);
-            }
-        },
-        [],
-    );
+    useEffect(() => cancelPendingChange, [cancelPendingChange]);
 
     useImperativeHandle(ref, () => ({
         copy: async () => {
-            const value = editorRef.current?.getValue() ?? '';
+            const value = editorRef.current?.getValue() ?? latestValueRef.current;
             await navigator.clipboard.writeText(value);
         },
         clear: () => {
+            // Do not reload the current URL example while the parent's URL update is pending.
+            appliedExampleIdRef.current = selectedExample?.id;
+            cancelPendingChange();
+            latestValueRef.current = '';
             editorRef.current?.setValue('');
+            cancelPendingChange();
+            onIsEmptyChange(true);
+            onChange('');
         },
     }));
 
     function handleEditorDidMount(editor: monaco.editor.IStandaloneCodeEditor) {
         editorRef.current = editor;
+        editorReadyRef.current = true;
         setIsEditorReady(true);
     }
 
     function handleEditorChange(value: string | undefined) {
+        // Monaco's initial empty model must not remove a deep link before its example loads.
+        if (
+            !editorReadyRef.current ||
+            (!value && selectedExample && appliedExampleIdRef.current !== selectedExample.id)
+        ) {
+            return;
+        }
+        latestValueRef.current = value ?? '';
         onIsEmptyChange(!value);
 
-        if (changeTimeoutRef.current !== null) {
-            clearTimeout(changeTimeoutRef.current);
-        }
+        cancelPendingChange();
         changeTimeoutRef.current = setTimeout(() => {
             changeTimeoutRef.current = null;
             onChange(value ?? '');
@@ -115,7 +134,8 @@ const EditorComponent = forwardRef<EditorHandle, Props>(function EditorComponent
                     options={{
                         automaticLayout: true,
                         lineNumbers: 'on',
-                        lineNumbersMinChars: 6,
+                        lineNumbersMinChars: 3,
+                        ariaLabel: 'Metadata document editor',
                         minimap: {
                             enabled: false,
                         },
@@ -145,22 +165,15 @@ const EditorComponent = forwardRef<EditorHandle, Props>(function EditorComponent
                             <span className={style.label}>or choose an example below</span>
                             <div className={style.examples}>
                                 {fileExamples.map((example) => (
-                                    <div
+                                    <button
+                                        type="button"
                                         className={style['example-button']}
-                                        role="button"
-                                        tabIndex={0}
-                                        key={example.name}
+                                        key={example.id}
                                         onClick={() => onExampleSelect(example.id)}
-                                        onKeyDown={(key) => {
-                                            if (key.key === 'Enter' || key.key === ' ') {
-                                                onExampleSelect(example.id);
-                                                key.preventDefault();
-                                            }
-                                        }}
                                     >
                                         {colorMode === 'dark' ? example.image.dark : example.image.light}
                                         {example.name}
-                                    </div>
+                                    </button>
                                 ))}
                             </div>
                         </div>
