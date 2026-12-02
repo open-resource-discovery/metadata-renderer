@@ -1,0 +1,128 @@
+.control {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.fullWidth {
+    width: 100%;
+}
+
+/* Two local classes keep the playground styling above the shared UI reset. */
+.control .trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 4px 10px;
+    appearance: none;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 6px;
+    background: var(--ifm-background-surface-color);
+    color: var(--ifm-font-color-base);
+    font-family: var(--ifm-font-family-base);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+}
+
+.control .trigger:hover {
+    border-color: var(--ifm-color-emphasis-500);
+}
+
+.control .trigger[data-popup-open] {
+    border-color: var(--ifm-color-primary);
+}
+
+.control .trigger:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.control .value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: inherit;
+}
+
+.control .icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--ifm-color-emphasis-600);
+}
+
+.portal .positioner {
+    z-index: calc(var(--ifm-z-index-fixed, 200) + 3);
+    max-width: var(--available-width);
+}
+
+.portal .popup {
+    min-width: var(--anchor-width);
+    max-width: var(--available-width);
+    max-height: min(320px, var(--available-height));
+    box-sizing: border-box;
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 6px;
+    background: var(--ifm-background-surface-color);
+    color: var(--ifm-font-color-base);
+    box-shadow: var(--shadow-md);
+    font-family: var(--ifm-font-family-base);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+.portal .item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 6px 10px 6px 30px;
+    border-radius: 4px;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.portal .item[data-highlighted] {
+    background: var(--ifm-color-emphasis-200);
+    color: var(--ifm-font-color-base);
+}
+
+.portal .item[data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.portal .indicator {
+    position: absolute;
+    left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ifm-color-primary);
+}
+
+@media (max-width: 996px) {
+    .control .trigger {
+        font-size: 16px;
+    }
+
+    .portal .popup {
+        font-size: 16px;
+    }
+
+    .portal .item {
+        min-height: 44px;
+    }
+}
