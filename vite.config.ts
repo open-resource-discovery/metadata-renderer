@@ -60,6 +60,7 @@ export default defineConfig(({ mode }) => {
         optimizeDeps: isLib ? undefined : {},
         build: isLib
             ? {
+                  target: 'es2022',
                   lib: {
                       entry: {
                           index: resolve(__dirname, 'src/lib/index.ts'),

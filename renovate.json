@@ -11,6 +11,22 @@
     "schedule": ["every weekend"],
     "packageRules": [
         {
+            "description": "Keep the published library's minimum Node version as an explicit compatibility decision.",
+            "matchManagers": ["npm"],
+            "matchFileNames": ["package.json"],
+            "matchDepTypes": ["engines"],
+            "matchPackageNames": ["node"],
+            "enabled": false
+        },
+        {
+            "description": "Keep compatibility tests and npm releases on the exact minimum Node version supported by library consumers.",
+            "matchManagers": ["github-actions"],
+            "matchFileNames": [".github/workflows/main.yml", ".github/workflows/release.yml"],
+            "matchPackageNames": ["node"],
+            "matchCurrentValue": "22.23.5",
+            "enabled": false
+        },
+        {
             "matchPackageNames": [
                 "@asyncapi/react-component",
                 "@open-resource-discovery/a2a-editor",
