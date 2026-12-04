@@ -26,7 +26,7 @@ type FormatItem = {
 };
 
 const FORMATS: FormatItem[] = [
-    { id: 'openapi', label: 'OpenAPI',  LogoLight: OpenapiLight, LogoDark: OpenapiDark },
+    { id: 'openapi', label: 'OpenAPI', LogoLight: OpenapiLight, LogoDark: OpenapiDark },
     { id: 'asyncapi', label: 'AsyncAPI', LogoLight: AsyncapiLight, LogoDark: AsyncapiDark },
     { id: 'a2a', label: 'A2A', LogoLight: A2aLogo },
     { id: 'mcp', label: 'MCP', LogoLight: McpLight, LogoDark: McpDark },
