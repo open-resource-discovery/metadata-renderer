@@ -23,7 +23,9 @@ More formats will be added over time. See the [Support](https://open-resource-di
 
 ## Install
 
-Requires Node.js ≥ 22, npm ≥ 10, and React 18 or 19.
+Requires Node.js ≥ 22.23.5, npm ≥ 10, and React 18 or 19.
+
+The current `@sap/csn-interop-renderer@0.5.0` dependency and its pinned `@sap/csn-interop-specification@1.2.4` declare Node.js ≥ 24. Strict dependency-engine installation therefore still requires Node 24 or later. Full alignment with the library's Node 22.23.5 target needs an upstream release that supports that version while retaining the current renderer's features and security fixes.
 
 ```bash
 npm install @open-resource-discovery/metadata-renderer
@@ -77,6 +79,10 @@ See the [Usage guide](https://open-resource-discovery.github.io/metadata-rendere
 > **Maintainers:** to change how each renderer is styled internally (native library output and this project's custom components), see [STYLING.md](STYLING.md).
 
 ## Development
+
+Use the latest stable Node.js release for development, regular CI builds, and the website. The `.nvmrc` pins that release (`nvm install && nvm use`), and CI reads the same file. Renovate updates the pin while excluding prereleases. Avoid the `node`, `latest`, and `current` aliases in `actions/setup-node`, which can resolve to alpha releases. The npm release job builds and publishes on the library's minimum supported Node.js version, 22.23.5. Repository development requires npm ≥ 11.20.0 for the dependency installation policy.
+
+The library's consumer compatibility target is Node.js ≥ 22.23.5. CI runs the library unit tests on exactly 22.23.5, the Node 24 line, and the latest stable Node.js release.
 
 ```bash
 npm run dev              # Vite dev server (demo app)

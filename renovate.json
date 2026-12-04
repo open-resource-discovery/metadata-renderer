@@ -1,13 +1,38 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["group:definitelyTyped"],
+    "extends": ["group:definitelyTyped", "helpers:pinGitHubActionDigests"],
     "timezone": "Europe/Berlin",
     "prConcurrentLimit": 20,
     "automerge": true,
     "platformAutomerge": true,
-    "lockFileMaintenance": { "enabled": true },
+    "lockFileMaintenance": {
+        "enabled": true
+    },
     "schedule": ["every weekend"],
     "packageRules": [
+        {
+            "description": "Keep the shared development and website runtime on stable Node releases, including Current releases before LTS.",
+            "matchManagers": ["nvm"],
+            "matchPackageNames": ["node"],
+            "versioning": "npm",
+            "ignoreUnstable": true
+        },
+        {
+            "description": "Keep the published library's minimum Node version as an explicit compatibility decision.",
+            "matchManagers": ["npm"],
+            "matchFileNames": ["package.json"],
+            "matchDepTypes": ["engines"],
+            "matchPackageNames": ["node"],
+            "enabled": false
+        },
+        {
+            "description": "Keep compatibility tests and npm releases on the exact minimum Node version supported by library consumers.",
+            "matchManagers": ["github-actions"],
+            "matchFileNames": [".github/workflows/main.yml", ".github/workflows/release.yml"],
+            "matchPackageNames": ["node"],
+            "matchCurrentValue": "22.23.5",
+            "enabled": false
+        },
         {
             "matchPackageNames": [
                 "@asyncapi/react-component",

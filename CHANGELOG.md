@@ -7,6 +7,47 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [[1.1.4](https://github.com/open-resource-discovery/metadata-renderer/releases/tag/rel/1.1.4)] - 2026-12-04
+
+### Security
+
+- Hardened dependency installation in the library and website with disabled lifecycle
+  scripts, explicit script-denial rules, a two-day minimum release age, and a pinned
+  npm 11.20.0 CI bootstrap. Repository development requires npm 11.20.0 or later.
+- Restricted workflow token permissions and checkout credentials, limited release and
+  Pages deployment jobs to `main`, and enabled provenance for npm publishing.
+- Limited PR previews to branches in this repository and removed the privileged
+  `workflow_run` worker for fork previews.
+- Added review ownership for workflow and dependency configuration and enabled
+  Renovate's GitHub Actions digest-pinning policy.
+
+### Changed
+
+- Updated the A2A editor to `^0.4.8`, MCP server card UI to `^0.2.5`, overlay editor
+  to `^0.2.4`, and shared UI components to `^0.3.2`, with refreshed lockfiles.
+- Set the library's declared Node.js minimum to 22.23.5 and its generated JavaScript
+  target to ES2022. Unit-test CI covers Node 22.23.5, Node 24, and the latest stable
+  release; npm releases build and publish on Node 22.23.5.
+- Development, regular CI builds, and website workflows now use the latest stable
+  Node.js release; the private website requires Node.js 26 or later. Added `.nvmrc`
+  and protected the consumer minimum and release runtime from automatic Renovate
+  updates.
+- Pinned the website's Docusaurus worker dependency to `tinypool@2.1.2`.
+- Documented the remaining CSN dependency constraint: the current renderer and its
+  pinned specification declare Node.js 24 or later, so strict-engine installations
+  still require that version.
+
+### Fixed
+
+- CI now reads an exact stable Node.js version from `.nvmrc`, maintained by Renovate
+  with prereleases excluded, so tooling jobs cannot resolve the `node` alias to an
+  alpha release rejected by npm and Docusaurus.
+- Website start, build, and browser-test commands now invoke required builds
+  explicitly, so they still run when automatic pre-scripts are disabled.
+- PR preview cleanup no longer installs build tooling when a pull request closes.
+
+## [[1.1.3](https://github.com/open-resource-discovery/metadata-renderer/releases/tag/rel/1.1.3)] - 2026-11-12
+
 ### Fixed
 
 - OpenAPI: removed the unscoped `a` / `a:hover` rules from the renderer's styles.
@@ -258,9 +299,3 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Downgrade direct `monaco-editor` dependency in the website from `^0.55.0` to `^0.53.0`
   to avoid the vulnerable range (`0.54.0-dev-20250909 – 0.56.0-dev-20260211`) that ships
   a vulnerable `dompurify`.
-
-## [unreleased]
-
-## [[1.1.3](https://github.com/open-resource-discovery/metadata-renderer/releases/tag/rel/1.1.3)] - 2026-11-12
-
-This release includes the changes below.
