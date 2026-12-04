@@ -73,16 +73,10 @@
     align-content: center;
     border-radius: var(--ifm-global-radius);
     padding: 15px;
-    box-shadow: var(--ifm-global-shadow-lw);
+    transition: transform 0.2s ease;
     &:hover {
-        background: var(--muted, var(--ifm-color-emphasis-100));
-        box-shadow: 0 4px 12px #0000001a;
-        transform: translateY(-2px);
+        transform: translateY(-2px) scale(1.05);
     }
-}
-
-html[data-theme='light'] .typeItem:not(:hover) {
-    box-shadow: none;
 }
 
 .typeLink {
