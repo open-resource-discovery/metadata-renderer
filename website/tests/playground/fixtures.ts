@@ -4,8 +4,15 @@ import { test as base, expect, type Locator, type Page } from '@playwright/test'
 
 export { expect } from '@playwright/test';
 
-export const test = base.extend({
-    page: async ({ page, context, colorScheme }, use, testInfo) => {
+type PlaygroundFixtures = {
+    playgroundPath: string;
+    beforePlaygroundNavigation: { run: (page: Page) => Promise<void> } | null;
+};
+
+export const test = base.extend<PlaygroundFixtures>({
+    playgroundPath: ['playground', { option: true }],
+    beforePlaygroundNavigation: [null, { option: true }],
+    page: async ({ page, context, colorScheme, playgroundPath, beforePlaygroundNavigation }, use, testInfo) => {
         // Read the generated namespace after Playwright starts the production server.
         const configFile = testInfo.config.configFile;
         if (!configFile) throw new Error('Playground tests require website/playwright.config.ts');
@@ -29,7 +36,8 @@ export const test = base.extend({
             }
         });
 
-        await page.goto('playground');
+        await beforePlaygroundNavigation?.run(page);
+        await page.goto(playgroundPath, { waitUntil: 'domcontentloaded' });
         await expect(page.locator('html')).toHaveAttribute('data-has-hydrated', 'true');
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         await use(page);

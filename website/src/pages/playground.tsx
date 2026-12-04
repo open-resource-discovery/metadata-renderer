@@ -20,12 +20,17 @@ import EditorComponent, {
 import Renderer from '@site/src/components/Playground/renderer';
 import PlaygroundSettings from '@site/src/components/Playground/SettingsPanel';
 import PlaygroundToolbar from '@site/src/components/Playground/PlaygroundToolbar';
+import { useHistory, useLocation } from '@docusaurus/router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { fileExamples, type ExampleId, type FileFormats } from '@site/src/components/Playground/example';
 import PaneHeader, { EditorActions } from '@site/src/components/Playground/PaneHeader';
 import { useWindowSize } from '@docusaurus/theme-common';
-import { useEffect, useRef, useState } from 'react';
-import type { FileFormats } from '@site/src/components/Playground/example';
 
 export default function Playground() {
+    const history = useHistory();
+    const { search } = useLocation();
+    const exampleId = new URLSearchParams(search).get('example');
+    const selectedExample = fileExamples.find((example) => example.id === exampleId);
     const [file, setFile] = useState<string>('');
     const [metaTypeOverride, setMetaTypeOverride] = useState<MetaTypeChoice>('auto');
     const [autoDetect, setAutoDetect] = useState(true);
@@ -39,6 +44,53 @@ export default function Playground() {
     const windowSize = useWindowSize();
     const isMobile = windowSize === 'mobile';
     const editorRef = useRef<EditorHandle>(null);
+    const lastExampleId = useRef<ExampleId | null | undefined>(undefined);
+
+    const updateExampleUrl = useCallback(
+        (id?: ExampleId) => {
+            const location = history.location;
+            const params = new URLSearchParams(location.search);
+            if (id) {
+                params.set('example', id);
+            } else {
+                params.delete('example');
+            }
+            const query = params.toString();
+            const nextSearch = query ? `?${query}` : '';
+            if (nextSearch !== location.search) {
+                history.replace({ ...location, search: nextSearch });
+            }
+        },
+        [history],
+    );
+
+    const handleIsEmptyChange = useCallback(
+        (empty: boolean) => {
+            setIsEmpty(empty);
+            if (empty) updateExampleUrl();
+        },
+        [updateExampleUrl],
+    );
+
+    function handleExampleSelect(id: ExampleId) {
+        updateExampleUrl(id);
+        if (isMobile) {
+            setEditorExpanded(false);
+            setPreviewExpanded(true);
+        }
+    }
+
+    useEffect(() => {
+        if (windowSize === 'ssr') return;
+        const id = selectedExample?.id ?? null;
+        if (lastExampleId.current === id) return;
+        lastExampleId.current = id;
+        // Apply mobile navigation once per example, leaving manual pane toggles intact.
+        if (isMobile && selectedExample) {
+            setEditorExpanded(false);
+            setPreviewExpanded(true);
+        }
+    }, [windowSize, isMobile, selectedExample]);
 
     function handleMetaTypeChange(t: MetaTypeChoice) {
         setMetaTypeOverride(t);
@@ -287,17 +339,13 @@ export default function Playground() {
                                     <div id="playground-editor" className={styles.PaneContent}>
                                         <EditorComponent
                                             ref={editorRef}
+                                            selectedExample={selectedExample}
+                                            onExampleSelect={handleExampleSelect}
                                             onChange={setFile}
                                             fileFormat={fileFormat}
                                             onFileFormatChange={setFileFormat}
                                             isEmpty={isEmpty}
-                                            onIsEmptyChange={setIsEmpty}
-                                            onExampleSelect={() => {
-                                                if (isMobile) {
-                                                    setEditorExpanded(false);
-                                                    setPreviewExpanded(true);
-                                                }
-                                            }}
+                                            onIsEmptyChange={handleIsEmptyChange}
                                         />
                                     </div>
                                 </div>

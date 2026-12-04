@@ -33,6 +33,9 @@ Coverage includes:
 - Dropdown opacity, viewport bounds, pointer stacking, Escape handling, and option selection.
 - Color picker bounds, hex/slider/pointer edits, and clearing component overrides.
 - Options selector styling and selection.
+- Example links, click and keyboard selection, mobile Preview navigation, and delayed Monaco startup.
+- Clear and example selection cancelling pending typing updates.
+- Site-theme following, custom theme persistence, and document/splitter preservation across viewport changes.
 
 Unexpected JavaScript exceptions fail the tests. The fixture excludes only the browser's two known ResizeObserver delivery notifications, which can occur transiently during layout changes.
 
