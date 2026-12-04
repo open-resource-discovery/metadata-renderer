@@ -39,6 +39,9 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- CI now reads an exact stable Node.js version from `.nvmrc`, maintained by Renovate
+  with prereleases excluded, so tooling jobs cannot resolve the `node` alias to an
+  alpha release rejected by npm and Docusaurus.
 - Website start, build, and browser-test commands now invoke required builds
   explicitly, so they still run when automatic pre-scripts are disabled.
 - PR preview cleanup no longer installs build tooling when a pull request closes.

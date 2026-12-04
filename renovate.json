@@ -11,6 +11,13 @@
     "schedule": ["every weekend"],
     "packageRules": [
         {
+            "description": "Keep the shared development and website runtime on stable Node releases, including Current releases before LTS.",
+            "matchManagers": ["nvm"],
+            "matchPackageNames": ["node"],
+            "versioning": "npm",
+            "ignoreUnstable": true
+        },
+        {
             "description": "Keep the published library's minimum Node version as an explicit compatibility decision.",
             "matchManagers": ["npm"],
             "matchFileNames": ["package.json"],
