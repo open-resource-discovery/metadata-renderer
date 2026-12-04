@@ -10,8 +10,7 @@ import OpenapiLight from '@site/static/img/formats/openapi/normal-light.svg';
 import OpenapiDark from '@site/static/img/formats/openapi/normal-dark.svg';
 import AsyncapiLight from '@site/static/img/formats/asyncapi/normal-light.svg';
 import AsyncapiDark from '@site/static/img/formats/asyncapi/normal-dark.svg';
-import A2aLight from '@site/static/img/formats/a2a/normal-light.svg';
-import A2aDark from '@site/static/img/formats/a2a/normal-dark.svg';
+import A2aLogo from '@site/static/img/formats/a2a/normal.svg';
 import McpLight from '@site/static/img/formats/mcp/normal-light.svg';
 import McpDark from '@site/static/img/formats/mcp/normal-dark.svg';
 import CsnLight from '@site/static/img/formats/csn-interop/normal-light.svg';
@@ -27,9 +26,9 @@ type FormatItem = {
 };
 
 const FORMATS: FormatItem[] = [
-    { id: 'openapi', label: 'OpenAPI', LogoLight: OpenapiLight, LogoDark: OpenapiDark },
+    { id: 'openapi', label: 'OpenAPI',  LogoLight: OpenapiLight, LogoDark: OpenapiDark },
     { id: 'asyncapi', label: 'AsyncAPI', LogoLight: AsyncapiLight, LogoDark: AsyncapiDark },
-    { id: 'a2a', label: 'A2A', LogoLight: A2aLight, LogoDark: A2aDark },
+    { id: 'a2a', label: 'A2A', LogoLight: A2aLogo },
     { id: 'mcp', label: 'MCP', LogoLight: McpLight, LogoDark: McpDark },
     { id: 'csn', label: 'CSN:interop', LogoLight: CsnLight, LogoDark: CsnDark },
     {
