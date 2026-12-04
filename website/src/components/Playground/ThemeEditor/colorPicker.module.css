@@ -1,0 +1,134 @@
+.field {
+    min-width: 0;
+}
+
+/* Keep editor controls above the shared .ord-ui reset. */
+.field .swatch {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--ifm-background-color);
+    cursor: pointer;
+}
+
+.field .picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin-top: 0.4rem;
+    padding: 0.75rem;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 8px;
+    background: var(--ifm-background-color);
+    color: var(--ifm-font-color-base);
+}
+
+.field .colorPlane {
+    position: relative;
+    height: 128px;
+    border-radius: 4px;
+    background-image: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+.field .marker {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #000;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.field .sliderControl {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: 0.75rem;
+}
+
+.field .sliderLabel {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.field .slider {
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    background-color: transparent;
+    background-position: center;
+    background-size: 100% 12px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.field .slider::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 6px;
+    background: transparent;
+}
+
+.field .slider::-moz-range-track {
+    height: 12px;
+    border-radius: 6px;
+    background: transparent;
+}
+
+.field .slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -4px;
+    appearance: none;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--ifm-color-emphasis-700);
+    box-shadow: 0 0 0 1px #000;
+}
+
+.field .slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--ifm-color-emphasis-700);
+    box-shadow: 0 0 0 1px #000;
+}
+
+.field .swatch:focus-visible,
+.field .picker :is(button, input):focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 996px) {
+    .field .swatch {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .field .colorPlane {
+        height: 144px;
+    }
+
+    .field .sliderControl {
+        font-size: 0.875rem;
+    }
+
+    .field .slider {
+        height: 44px;
+    }
+}

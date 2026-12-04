@@ -107,6 +107,54 @@ jobs:
               working-directory: ./website
               run: npm run build
 
+    playground-tests:
+        name: Playground Browser Tests
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  package-manager-cache: false
+                  node-version: '26.14.0'
+
+            - name: Install pinned npm for dependency policy
+              run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+
+            - name: Install library dependencies
+              run: npm ci --ignore-scripts
+
+            - name: Build library for the website dependency
+              run: npm run build
+
+            - name: Install website dependencies
+              run: npm ci --ignore-scripts
+              working-directory: ./website
+
+            - name: Install browser binaries and system dependencies
+              run: npm exec -- playwright install --with-deps chromium webkit
+              working-directory: ./website
+
+            - name: Run playground browser tests
+              run: npm run test:playground
+
+            - name: Typecheck website and browser tests
+              run: npm run typecheck
+              working-directory: ./website
+
+            - name: Upload browser report and failure artifacts
+              if: always()
+              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              with:
+                  name: playground-browser-tests
+                  path: |
+                      website/playwright-report
+                      website/test-results
+                  if-no-files-found: ignore
+                  retention-days: 7
+
     inclusive-language:
         name: Inclusive Language
         runs-on: ubuntu-latest

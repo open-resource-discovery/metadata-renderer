@@ -6,4 +6,6 @@
 /.nx/workspace-data
 /website/build
 /website/.docusaurus
+/website/playwright-report
+/website/test-results
 /drafts
