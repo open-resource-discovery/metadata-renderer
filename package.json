@@ -114,10 +114,10 @@
         "@open-resource-discovery/overlay-editor": "^0.2.4",
         "@open-resource-discovery/ui-components": "^0.3.2",
         "@sap/csn-interop-renderer": "0.5.0",
-        "@scalar/api-reference": "1.86.1",
-        "@scalar/api-reference-react": "0.9.100",
+        "@scalar/api-reference": "1.87.0",
+        "@scalar/api-reference-react": "0.9.102",
         "@scalar/react-renderer": "0.4.9",
-        "@scalar/types": "0.34.1",
+        "@scalar/types": "0.35.0",
         "react-error-boundary": "^6.0.0",
         "react-markdown": "^10.1.0",
         "yaml": "^2.8.1"
@@ -128,11 +128,14 @@
         "undici": ">=7.29.0 <9",
         "postcss": ">=8.5.23",
         "brace-expansion": ">=1.1.18",
-        "js-yaml": "5.5.0"
+        "js-yaml": "5.5.0",
+        "@typescript-eslint/typescript-estree": {
+            "minimatch": "11.0.10"
+        }
     },
     "devDependencies": {
         "@sap/eslint-config": "0.5.2",
-        "@types/node": "26.6.11",
+        "@types/node": "22.20.7",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react": "6.3.1",
@@ -147,7 +150,7 @@
         "vite-plugin-dts": "5.1.2",
         "vitest": "5.1.2"
     },
-    "packageManager": "npm@11.20.0",
+    "packageManager": "npm@12.2.3",
     "devEngines": {
         "packageManager": {
             "name": "npm",
