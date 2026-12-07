@@ -26,7 +26,7 @@ jobs:
                   check-latest: true
 
             - name: Install pinned npm for dependency policy
-              run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+              run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
             - name: Install NPM dependencies
               run: npm ci --ignore-scripts
@@ -66,7 +66,7 @@ jobs:
                   check-latest: true
 
             - name: Install pinned npm for dependency policy
-              run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+              run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
             - name: Install NPM dependencies
               run: npm ci --ignore-scripts
@@ -101,7 +101,7 @@ jobs:
                   check-latest: true
 
             - name: Install pinned npm for dependency policy
-              run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+              run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
             - name: Install NPM dependencies
               run: npm ci --ignore-scripts
@@ -132,7 +132,7 @@ jobs:
                   check-latest: true
 
             - name: Install pinned npm for dependency policy
-              run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+              run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
             - name: Install library dependencies
               run: npm ci --ignore-scripts
@@ -157,7 +157,7 @@ jobs:
 
             - name: Upload browser report and failure artifacts
               if: always()
-              uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
                   name: playground-browser-tests
                   path: |

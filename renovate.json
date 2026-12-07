@@ -34,6 +34,13 @@
             "enabled": false
         },
         {
+            "description": "Keep Node types aligned with the published library minimum Node major.",
+            "matchManagers": ["npm"],
+            "matchFileNames": ["package.json"],
+            "matchPackageNames": ["@types/node"],
+            "allowedVersions": "22.x"
+        },
+        {
             "matchPackageNames": [
                 "@asyncapi/react-component",
                 "@open-resource-discovery/a2a-editor",

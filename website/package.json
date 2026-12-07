@@ -50,14 +50,17 @@
             "js-yaml": "5.5.0"
         },
         "@docusaurus/core": {
-            "tinypool": "2.1.2"
+            "tinypool": "2.2.0"
+        },
+        "sockjs": {
+            "websocket-driver": "0.8.3"
         }
     },
     "devDependencies": {
         "@docusaurus/module-type-aliases": "3.10.2",
         "@docusaurus/tsconfig": "3.10.2",
         "@docusaurus/types": "3.10.2",
-        "@playwright/test": "1.63.0",
+        "@playwright/test": "1.65.2",
         "typescript": "5.9.3"
     },
     "browserslist": {
@@ -75,7 +78,7 @@
     "engines": {
         "node": ">=26"
     },
-    "packageManager": "npm@11.20.0",
+    "packageManager": "npm@12.2.3",
     "devEngines": {
         "packageManager": {
             "name": "npm",
