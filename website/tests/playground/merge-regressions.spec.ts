@@ -35,6 +35,41 @@ async function switchSiteTheme(page: Page, theme: 'light' | 'dark') {
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 }
 
+test('keeps Scalar sidebar to the left of its content on wide screens', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1200 });
+    await page.getByRole('button', { name: 'OpenAPI', exact: true }).click();
+    const sidebar = preview(page).locator('.t-doc__sidebar');
+    const content = preview(page).locator('.references-rendered');
+    await expect(sidebar).toBeVisible();
+    await expect(content).toContainText('Petstore');
+    await expect(preview(page).locator('.references-layout')).toHaveCSS('display', 'grid');
+    await expect
+        .poll(async () => {
+            const navigation = await sidebar.boundingBox();
+            const main = await content.boundingBox();
+            return Boolean(navigation && main && navigation.x + navigation.width <= main.x + 1);
+        })
+        .toBe(true);
+});
+
+test('keeps Scalar painted background in the selected theme when the site mode changes', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1200 });
+    await page.getByRole('button', { name: 'OpenAPI', exact: true }).click();
+    await expect(preview(page)).toContainText('Petstore');
+    const panel = await openSettings(page, 'Theme Editor');
+    await panel.getByRole('combobox', { name: 'Theme preset' }).click();
+    await page.getByRole('option', { name: 'Forest', exact: true }).click();
+    await panel.getByRole('button', { name: 'Close theme editor' }).click();
+    const initialTheme = (await page.locator('html').getAttribute('data-theme')) as 'light' | 'dark';
+    for (const theme of [initialTheme, initialTheme === 'light' ? 'dark' : 'light', initialTheme] as const) {
+        if ((await page.locator('html').getAttribute('data-theme')) !== theme) {
+            await switchSiteTheme(page, theme);
+        }
+        await expect(preview(page).locator('.scalar-app').first()).toHaveCSS('background-color', 'rgb(26, 46, 26)');
+        await expect(preview(page).locator('.references-rendered')).toHaveCSS('background-color', 'rgb(26, 46, 26)');
+    }
+});
+
 for (const example of [
     { id: 'openapi', format: 'YAML', content: 'Petstore' },
     { id: 'a2a', format: 'JSON', content: 'Echo Agent' },
