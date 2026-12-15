@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) rules.
 
-## [Unreleased]
+## [[1.1.5](https://github.com/open-resource-discovery/metadata-renderer/releases/tag/rel/1.1.4)] - 2026-12-07
+
+### Changed
+
+- Update A2A Editor to `0.4.9`
 
 ## [[1.1.4](https://github.com/open-resource-discovery/metadata-renderer/releases/tag/rel/1.1.4)] - 2026-12-04
 
