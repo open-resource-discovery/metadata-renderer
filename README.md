@@ -80,9 +80,9 @@ See the [Usage guide](https://open-resource-discovery.github.io/metadata-rendere
 
 ## Development
 
-Use the latest stable Node.js release for development, regular CI builds, and the website. The `.nvmrc` pins that release (`nvm install && nvm use`), and CI reads the same file. Renovate updates the pin while excluding prereleases. Avoid the `node`, `latest`, and `current` aliases in `actions/setup-node`, which can resolve to alpha releases. The npm release job builds and publishes on the library's minimum supported Node.js version, 22.23.5. Repository development requires npm ≥ 11.20.0 for the dependency installation policy.
+Use the latest stable Node.js release for development, regular CI builds, and the website. The `.nvmrc` pins that release (`nvm install && nvm use`), and CI reads the same file. Renovate updates the pin while excluding prereleases. Avoid the `node`, `latest`, and `current` aliases in `actions/setup-node`, which can resolve to alpha releases. The npm release job builds and publishes on a stable release within the library's lowest supported Node.js major, currently 22.24.0. Repository development requires npm ≥ 11.20.0 for the dependency installation policy.
 
-The library's consumer compatibility target is Node.js ≥ 22.23.5. CI runs the library unit tests on exactly 22.23.5, the Node 24 line, and the latest stable Node.js release.
+The library's consumer compatibility target is Node.js ≥ 22.23.5. CI runs the library unit tests on a stable Node 22 release (currently 22.24.0), the Node 24 line, and the latest stable Node.js release.
 
 ```bash
 npm run dev              # Vite dev server (demo app)
